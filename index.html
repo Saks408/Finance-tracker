@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo-section">
+      <div class="logo-box">💹</div>
+      <h2>Finance Tracker</h2>
+    </div>
+
+    <div class="profile-section">
+      <select id="roleSelect">
+        <option value="admin">Admin</option>
+        <option value="viewer">Viewer</option>
+      </select>
+
+      <div class="profile-circle">A</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="summary-grid">
+      <div class="summary-card balance-card">
+        <div>
+          <h4>Total Balance</h4>
+          <h2 id="balance">Rs. 25,000</h2>
+        </div>
+      </div>
+
+      <div class="summary-card income-card">
+        <div>
+          <h4>Income</h4>
+          <h2 id="income">Rs. 45,000</h2>
+        </div>
+      </div>
+
+      <div class="summary-card expense-card">
+        <div>
+          <h4>Expenses</h4>
+          <h2 id="expense">Rs. 20,000</h2>
+        </div>
+      </div>
+
+      <div class="summary-card saving-card">
+        <div>
+          <h4>Savings</h4>
+          <h2>Rs. 10,000</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Balance Trend</h3>
+        <canvas id="balanceChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Spending Breakdown</h3>
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </div>
+
+    <div class="transaction-card">
+      <div class="transaction-header">
+        <h3>Transactions</h3>
+      </div>
+
+      <div class="form-section" id="formSection">
+        <input type="text" id="title" placeholder="Transaction Title">
+
+        <input type="number" id="amount" placeholder="Amount">
+
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Salary">Salary</option>
+        </select>
+
+        <input type="date" id="date">
+
+        <button id="addBtn">Add Transaction</button>
+      </div>
+
+      <div class="filter-section">
+        <input type="text" id="search" placeholder="Search...">
+
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Food">Food</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Salary">Salary</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+
+        <tbody id="transactionTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
